@@ -45,6 +45,23 @@ public class MyCommand extends ZithiumCommand {
 ```
 ---
 
+## Registering Commands
+
+Use the `registerCommand` method to register your custom command with the server’s command map.
+
+### Registering a Command
+
+In your plugin’s `onEnable` method, instantiate your command and call `registerCommand()`:
+
+```java
+@Override
+public void onEnable() {
+    MyCommand myCommand = new MyCommand();
+    myCommand.registerCommand();
+}
+
+---
+
 ## Tab Completion
 
 The `ZithiumCommand` library supports tab completion for subcommands. When users type `/mycommand`, the library suggests matching subcommands or aliases.
