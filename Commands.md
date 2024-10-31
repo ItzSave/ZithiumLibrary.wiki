@@ -109,3 +109,44 @@ public void onEnable() {
 }
 ```
 Now, /mycommand subexample will execute SubCommandExample’s defaultCommand method.
+---
+---
+
+## Full Example
+
+Here’s a complete setup for a command with a subcommand:
+
+```java
+public class MyCommand extends ZithiumCommand {
+    public MyCommand() {
+        super("mycommand");
+    }
+
+    @Override
+    public boolean defaultCommand(CommandSender sender, String label, String[] args) {
+        sender.sendMessage("Main command executed!");
+        return true;
+    }
+}
+
+public class SubCommandExample extends ZithiumCommand {
+    public SubCommandExample() {
+        super("subexample");
+    }
+
+    @Override
+    public boolean defaultCommand(CommandSender sender, String label, String[] args) {
+        sender.sendMessage("Subcommand executed!");
+        return true;
+    }
+}
+
+public class MyPlugin extends JavaPlugin {
+    @Override
+    public void onEnable() {
+        MyCommand myCommand = new MyCommand();
+        myCommand.registerSubCommand(new SubCommandExample());
+        myCommand.registerCommand();
+    }
+}
+```
