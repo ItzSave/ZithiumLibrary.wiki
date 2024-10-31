@@ -75,8 +75,7 @@ public List<String> onTabComplete(CommandSender sender, Command command, String 
     // Add custom suggestions based on args
     return suggestions;
 }
----
-
+```
 ---
 
 ## Adding Subcommands
