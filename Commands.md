@@ -59,7 +59,7 @@ public void onEnable() {
     MyCommand myCommand = new MyCommand();
     myCommand.registerCommand();
 }
-
+```
 ---
 
 ## Tab Completion
