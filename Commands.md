@@ -75,3 +75,36 @@ public List<String> onTabComplete(CommandSender sender, Command command, String 
     // Add custom suggestions based on args
     return suggestions;
 }
+---
+
+---
+
+## Adding Subcommands
+
+To add subcommands, create another class extending `ZithiumCommand` and register it as a subcommand of the main command.
+
+### Subcommand Example
+
+```java
+public class SubCommandExample extends ZithiumCommand {
+    public SubCommandExample() {
+        super("subexample");
+    }
+
+    @Override
+    public boolean defaultCommand(CommandSender sender, String label, String[] args) {
+        sender.sendMessage("You ran the subcommand!");
+        return true;
+    }
+}
+Registering a Subcommand
+Add this subcommand to the main command in your plugin’s onEnable method:
+```java
+@Override
+public void onEnable() {
+    MyCommand myCommand = new MyCommand();
+    myCommand.registerSubCommand(new SubCommandExample()); // Register the subcommand
+    myCommand.registerCommand(); // Register the main command with its subcommands
+}
+```
+Now, /mycommand subexample will execute SubCommandExample’s defaultCommand method.
