@@ -97,6 +97,8 @@ public class SubCommandExample extends ZithiumCommand {
         return true;
     }
 }
+```
+
 Registering a Subcommand
 Add this subcommand to the main command in your plugin’s onEnable method:
 ```java
