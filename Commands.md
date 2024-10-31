@@ -43,3 +43,18 @@ public class MyCommand extends ZithiumCommand {
     }
 }
 ```
+---
+
+## Tab Completion
+
+The `ZithiumCommand` library supports tab completion for subcommands. When users type `/mycommand`, the library suggests matching subcommands or aliases.
+
+To further customize suggestions, override `onTabComplete` in your subcommand classes:
+
+```java
+@Override
+public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+    List<String> suggestions = new ArrayList<>();
+    // Add custom suggestions based on args
+    return suggestions;
+}
